@@ -18,20 +18,23 @@ namespace Tyuiu.KarankevichVI.Sprint5.Task5.V26.Lib
                     string[] nums = line.Split(' ', StringSplitOptions.RemoveEmptyEntries);
                     foreach (string s in nums)
                     {
-                        double num = Convert.ToDouble(s.Replace('.', ','));
-                        if (num > 0)
+                        if (s.Contains(',') || s.Contains('.'))
                         {
-                            sumPos += num;
-                        }
-                        else if (num < 0)
-                        {
-                            sumNeg += num;
+                            double num = Convert.ToDouble(s.Replace('.', ','));
+                            if (num > 0)
+                            {
+                                sumPos += num;
+                            }
+                            else if (num < 0)
+                            {
+                                sumNeg += num;
+                            }
                         }
                     }
                 }
             }
 
-            return Math.Round(sumPos + sumNeg, 3);
+            return Math.Round(sumPos - sumNeg, 3);
         }
     }
 }
