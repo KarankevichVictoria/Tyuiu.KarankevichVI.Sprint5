@@ -31,7 +31,7 @@ namespace Tyuiu.KarankevichVI.Sprint5.Task5.V26.Lib
                 }
             }
 
-            return Math.Round(sumPos - sumNeg, 3);
+            return Math.Round(sumPos + sumNeg, 3);
         }
     }
 }
